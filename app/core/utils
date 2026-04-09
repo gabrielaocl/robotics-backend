@@ -1,0 +1,2 @@
+def parse_action_value(step: str) -> str:
+    return step.split("(", 1)[1].rstrip(")")

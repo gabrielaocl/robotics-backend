@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robotics Backend</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Robotics Simulation API</h1>
+      <p>Submit a task instruction and view the current world state.</p>
+    </header>
+
+    <section class="card">
+      <h2>Run a Task</h2>
+      <form id="task-form">
+        <label for="instruction">Instruction</label>
+        <textarea id="instruction" rows="3" placeholder="e.g. Move the red cube from bin_a to bin_b" required></textarea>
+
+        <label for="execution_mode">Execution Mode</label>
+        <select id="execution_mode">
+          <option value="mock" selected>Mock</option>
+          <option value="real">Real (Isaac Sim)</option>
+        </select>
+
+        <button type="submit">Run Task</button>
+      </form>
+
+      <div id="task-result" class="result hidden"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>World State</h2>
+        <button id="refresh-state">Refresh</button>
+      </div>
+      <pre id="world-state" class="state-output">Loading world state...</pre>
+    </section>
+  </main>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
